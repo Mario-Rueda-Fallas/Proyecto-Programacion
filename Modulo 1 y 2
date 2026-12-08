@@ -1,0 +1,120 @@
+id_tarea = []
+titulo = []
+categoria = []
+prioridad = []
+dias_estimados = []
+estado = []
+
+
+def registrar_tarea():
+    print("\n--- Registrar tarea ---")
+
+    while True:
+        try:
+            nuevo_id = int(input("ID de la tarea: "))
+            if nuevo_id <= 0:
+                print("El ID debe ser mayor a 0.")
+            else:
+                repetido = 0
+                for i in range(len(id_tarea)):
+                    if id_tarea[i] == nuevo_id:
+                        repetido = 1
+
+                if repetido == 1:
+                    print("Ese ID ya existe, intente con otro.")
+                else:
+                    break
+        except ValueError:
+            print("Debe ingresar un numero entero.")
+
+    nuevo_titulo = input("Titulo de la tarea: ")
+    while nuevo_titulo == "":
+        print("El titulo no puede ir vacio.")
+        nuevo_titulo = input("Titulo de la tarea: ")
+
+    print("Categoria: 1. Estudios | 2. Trabajo | 3. Personal")
+    op_cat = input("Digite 1, 2 o 3: ")
+    while op_cat != "1" and op_cat != "2" and op_cat != "3":
+        print("Opcion no valida.")
+        op_cat = input("Digite 1, 2 o 3: ")
+
+    if op_cat == "1":
+        nueva_cat = "Estudios"
+    elif op_cat == "2":
+        nueva_cat = "Trabajo"
+    else:
+        nueva_cat = "Personal"
+
+    print("Prioridad: 1. Alta | 2. Media | 3. Baja")
+    while True:
+        try:
+            nueva_prio = int(input("Digite 1, 2 o 3: "))
+            if nueva_prio == 1 or nueva_prio == 2 or nueva_prio == 3:
+                break
+            else:
+                print("Prioridad no valida.")
+        except ValueError:
+            print("Debe ingresar un numero entero.")
+
+    while True:
+        try:
+            nuevos_dias = int(input("Dias estimados: "))
+            if nuevos_dias > 0:
+                break
+            else:
+                print("Los dias deben ser mayor a 0.")
+        except ValueError:
+            print("Debe ingresar un numero entero.")
+
+    id_tarea.append(nuevo_id)
+    titulo.append(nuevo_titulo)
+    categoria.append(nueva_cat)
+    prioridad.append(nueva_prio)
+    dias_estimados.append(nuevos_dias)
+    estado.append("Pendiente")
+
+    print("Tarea registrada con exito.")
+
+
+def actualizar_estado():
+    print("\n--- Cambiar estado de tarea ---")
+
+    cantidad_tareas = 0
+    for i in range(len(id_tarea)):
+        cantidad_tareas = cantidad_tareas + 1
+
+    if cantidad_tareas == 0:
+        print("No hay tareas registradas.")
+        return
+
+    try:
+        buscar_id = int(input("Ingrese el ID de la tarea: "))
+    except ValueError:
+        print("Debe ingresar un numero entero.")
+        return
+
+    posicion = -1
+    for i in range(len(id_tarea)):
+        if id_tarea[i] == buscar_id:
+            posicion = i
+
+    if posicion == -1:
+        print("No se encontro una tarea con ese ID.")
+    else:
+        print("Tarea:", titulo[posicion], "- Estado actual:", estado[posicion])
+        print("1. Pendiente")
+        print("2. En progreso")
+        print("3. Completada")
+        op_estado = input("Seleccione el nuevo estado (1-3): ")
+
+        if op_estado == "1":
+            estado[posicion] = "Pendiente"
+            print("Estado cambiado a Pendiente.")
+        elif op_estado == "2":
+            estado[posicion] = "En progreso"
+            print("Estado cambiado a En progreso.")
+        elif op_estado == "3":
+            estado[posicion] = "Completada"
+            print("Estado cambiado a Completada.")
+        else:
+            print("Opcion invalida, no se cambio el estado.")
