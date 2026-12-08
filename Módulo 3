@@ -1,0 +1,52 @@
+def consultar_tareas():
+    print("\n--- Consultar tareas ---")
+
+    total = 0
+    for i in range(len(id_tarea)):
+        total = total + 1
+
+    if total == 0:
+        print("No hay tareas registradas.")
+        return
+
+    print("1. Todas las tareas")
+    print("2. Pendientes")
+    print("3. En progreso")
+    print("4. Completadas")
+    op = input("Elija una opcion (1-4): ")
+
+    while op != "1" and op != "2" and op != "3" and op != "4":
+        print("Opcion invalida.")
+        op = input("Elija una opcion (1-4): ")
+
+    print("\nID\tTitulo\t\tCategoria\tPrioridad\tDias\tEstado")
+    print("----------------------------------------------------------------------")
+
+    mostradas = 0
+    for i in range(len(id_tarea)):
+        mostrar = 0
+
+        if op == "1":
+            mostrar = 1
+        elif op == "2" and estado[i] == "Pendiente":
+            mostrar = 1
+        elif op == "3" and estado[i] == "En progreso":
+            mostrar = 1
+        elif op == "4" and estado[i] == "Completada":
+            mostrar = 1
+
+        if mostrar == 1:
+            if prioridad[i] == 1:
+                prio = "Alta"
+            elif prioridad[i] == 2:
+                prio = "Media"
+            else:
+                prio = "Baja"
+
+            print(id_tarea[i], "\t", titulo[i], "\t", categoria[i], "\t", prio, "\t\t", dias_estimados[i], "\t", estado[i])
+            mostradas = mostradas + 1
+
+    print("----------------------------------------------------------------------")
+
+    if mostradas == 0:
+        print("No hay tareas para ese filtro.")
